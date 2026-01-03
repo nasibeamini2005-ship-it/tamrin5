@@ -4,9 +4,9 @@
     <thead>
         <tr>
             <th>شناسه</th>
-            <th>نام</th>
-            <th>نام خانوادگی</th>
-            <th>کدملی</th>
+            <th>نام و نام خانوادگی</th>
+            <th>موبایل </th>
+            <th>آدرس</th>
             <th></th>
         </tr>
     </thead>
@@ -14,9 +14,9 @@
         @for (item of member; track $index) {
         <tr>
             <td>{{item.id}}</td>
-            <td>{{item.firstname}}</td>
-            <td>{{item.lastname}}</td>
-            <td> {{item.nationality}}</td>
+            <td>{{item.fullname}}</td>
+            <td>{{item.mobile}}</td>
+            <td>{{item.address}}</td>
             <td>
                 <button (click)="edit(item)" class="primary">ویرایش</button>
                 <button (click)="remove(item)" class="primary">حذف</button>
@@ -40,16 +40,16 @@
     </div>
 
     <div>
-        <input [disabled]="state=='remove'" [(ngModel)]="item.firstname" id="firstname" name="firstname" type="text"
+        <input [disabled]="state=='remove'" [(ngModel)]="item.fullname" id="fullname" name="fullname" type="text"
             placeholder="نام">
     </div>
     <div>
-        <input [disabled]="state=='remove'" [(ngModel)]="item.lastname" id="lastname" name="lastname" type="text"
+        <input [disabled]="state=='remove'" [(ngModel)]="item.mobile" id="mobile" name="mobile" type="text"
             placeholder="نام خانوادگی">
     </div>
     <div>
-        <input [disabled]="state=='remove'" [(ngModel)]="item.nationality" id="nationality" name="nationality"
-            type="text" placeholder="کد ملی">
+        <input [disabled]="state=='remove'" [(ngModel)]="item.address" id="address" name="address" type="text"
+            placeholder="کد ملی">
     </div>
     <div>
         <button class="primary" type="submit">تایید</button>

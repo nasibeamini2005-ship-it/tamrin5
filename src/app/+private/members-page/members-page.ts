@@ -30,8 +30,9 @@ export class MembersPage implements OnInit {
   }
   member: MemberItem[] = [];
   item: MemberItem = {
-    firstname: '',
-    lastname: ''
+     fullname: '',
+      mobile: '',
+      address:''
   }
   membersService = inject(MembersService);
   state: string = 'list';
@@ -41,8 +42,9 @@ export class MembersPage implements OnInit {
   add() {
     this.state = 'add';
     this.item = {
-      firstname: '',
-      lastname: ''
+      fullname: '',
+      mobile: '',
+      address:''
     }
   }
   edit(member: MemberItem) {
@@ -59,7 +61,7 @@ export class MembersPage implements OnInit {
 }
 export interface MemberItem {
   id?: number;
-  firstname: string;
-  lastname: string;
-  nationality?: number;
+  fullname: string;
+  mobile: string;
+  address: string;
 }
