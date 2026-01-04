@@ -1,47 +1,17 @@
-@if (state=='list') {
-<button (click)="add()" class="primary">+</button>
-<table>
-    <thead>
-        <tr>
-            <th>شناسه</th>
-            <th>عنوان</th>
-            <th>نویسنده</th>
-            <th>ناشر</th>
-            <th>قیمت</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @for (item of data; track $index) {
-        <tr>
-            <td>{{item.id}}</td>
-            <td>{{item.title}}</td>
-            <td>{{item.writer}}</td>
-            <td> {{item.publisher}}</td>
-            <td>{{item.price}}</td>
-            <td>
-                <button (click)="edit(item)" class="primary">ویرایش</button>
-                <button (click)="remove(item)" class="primary">حذف</button>
-            </td>
-        </tr>
-        }
-
-    </tbody>
-</table>
-}
-@else() {
-@if (state=='remove') {
-<div class="alert">
-    آیا از حذف این کتاب اطمنیان دارید؟
-</div>
-}
-<form (ngSubmit)="save()">
-    <!--@if (state!='edit') {-->
+<my-crud 
+[mystate]="state" 
+[columns]="booksColumns" 
+[mydata]="data" 
+(onCansle)="cancle()" 
+(onAdd)="add()"
+(onEdit)="edit($event)" 
+(onRemove)="remove($event)" 
+(onSave)="save()">
     <div>
         <input [disabled]="state=='edit' || state=='remove'" [(ngModel)]="item.id" id="id" name="id" type="text"
             placeholder="شناسه">
     </div>
-    <!--}-->
+
     <div>
         <input [disabled]="state=='remove'" [(ngModel)]="item.title" id="title" name="title" type="text"
             placeholder="عنوان">
@@ -58,10 +28,4 @@
         <input [disabled]="state=='remove'" [(ngModel)]="item.price" id="price" name="price" type="text"
             placeholder="قیمت">
     </div>
-    <div>
-        <button class="primary" type="submit">تایید</button>
-        <button (click)="cancle()" class="primary" type="button">انصراف</button>
-    </div>
-
-</form>
-}
+</my-crud>

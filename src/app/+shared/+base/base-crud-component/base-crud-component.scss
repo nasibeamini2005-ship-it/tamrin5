@@ -1,0 +1,35 @@
+.primary{
+    background-color: rgba(47, 79, 79, 0.858);
+    color: white;
+    padding: 0.3em 0.5em;
+    border-radius: 0.3em;
+    border: none;
+    margin: 0.1em;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    th{
+        background-color:rgba(47, 79, 79, 0.886) ;
+        color: white;
+        text-align: right;
+    }
+    
+    th,td{
+        padding: 0.2em;
+       
+    }
+    th{
+        border-top: 1px solid rgba(0, 0, 0, 0.222);
+    }
+    tr{
+        border-bottom: 1px solid rgba(0, 0, 0, 0.222);
+    }
+    tr:nth-of-type(2n+1){
+        background-color:rgba(0, 0, 0, 0.158) ;
+    }
+    
+}
+.ghofl{
+    background-color: rgba(47, 79, 79, 0.608);
+}
