@@ -11,12 +11,12 @@
         </tr>
     </thead>
     <tbody>
-        @for (item of member; track $index) {
+        @for (item of data; track $index) {
         <tr>
             <td>{{item.id}}</td>
             <td>{{item.fullname}}</td>
             <td>{{item.mobile}}</td>
-            <td>{{item.address}}</td>
+            <td> {{item.address}}</td>
             <td>
                 <button (click)="edit(item)" class="primary">ویرایش</button>
                 <button (click)="remove(item)" class="primary">حذف</button>
@@ -29,7 +29,7 @@
 @else {
 @if (state=='remove') {
 <div class="alert">
-    آیا از حذف این کتاب اطمنیان دارید؟
+    آیا از حذف این عضو اطمنیان دارید؟
 </div>
 }
 <form (ngSubmit)="save()">
@@ -41,15 +41,15 @@
 
     <div>
         <input [disabled]="state=='remove'" [(ngModel)]="item.fullname" id="fullname" name="fullname" type="text"
-            placeholder="نام">
+            placeholder="نام و نام خانوادگی">
     </div>
     <div>
         <input [disabled]="state=='remove'" [(ngModel)]="item.mobile" id="mobile" name="mobile" type="text"
-            placeholder="نام خانوادگی">
+            placeholder="موبایل">
     </div>
     <div>
         <input [disabled]="state=='remove'" [(ngModel)]="item.address" id="address" name="address" type="text"
-            placeholder="کد ملی">
+            placeholder="آدرس">
     </div>
     <div>
         <button class="primary" type="submit">تایید</button>

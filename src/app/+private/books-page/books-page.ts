@@ -1,6 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { BooksService } from './books-service';
 import { FormsModule } from '@angular/forms';
+import { Thing } from '../../+shared/+base/base-thing';
+import { BaseCrudPage } from '../../+shared/+base/base-crud-page';
 
 
 @Component({
@@ -9,58 +11,23 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './books-page.html',
   styleUrl: './books-page.scss',
 })
-export class BooksPage implements OnInit {
-  save() {
-    if (this.state == 'add') {
-      this.booksServise.add(this.item);
+export class BooksPage extends BaseCrudPage<BookItem> implements OnInit {
 
-    }
-    else if (this.state == 'edit') {
-      this.booksServise.edit(this.item);
-    }
-    else if (this.state == 'remove') {
-      this.booksServise.remove(this.item);
-    }
-    this.dataRefresh();
-    this.state = 'list';
-  }
   ngOnInit(): void {
     this.dataRefresh();
   }
-  data: BookItem[] = [];
-  item: BookItem = {
-    title: '',
-    writer: '',
-    publisher: ''
-  }
-  booksServise = inject(BooksService);
-  state: string = 'list';
-  dataRefresh() {
-    this.data = this.booksServise.list();
-  }
-  add() {
-    this.state = 'add';
-    this.item = {
-      title: '',
-      writer: '',
-      publisher: '',
+  override setServise = inject(BooksService);
+  override addPrepair(): void {
+    this.item={
+      title:'',
+      writer:'',
+      publisher:'',
+      price:0
     }
-  }
-  edit(book: BookItem) {
-    this.item = { ...book };
-    this.state = 'edit';
-  }
-  remove(book: BookItem) {
-    this.item = { ...book };
-    this.state = 'remove';
-  }
-  cancle() {
-    this.state = 'list';
   }
 }
 
-export interface BookItem {
-  id?: number;
+export interface BookItem extends Thing {
   title: string;
   writer: string;
   publisher: string;

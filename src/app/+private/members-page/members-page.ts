@@ -1,7 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MembersService } from './members-service';
 import { FormsModule } from '@angular/forms';
-import { BookItem } from '../books-page/books-page';
+import { BaseCrudPage } from '../../+shared/+base/base-crud-page';
+
 
 @Component({
   selector: 'app-members-page',
@@ -9,54 +10,18 @@ import { BookItem } from '../books-page/books-page';
   templateUrl: './members-page.html',
   styleUrl: './members-page.scss',
 })
-export class MembersPage implements OnInit {
-  save() {
-    if (this.state == 'add') {
-      this.membersService.add(this.item);
-      this.memberRefresh();
-      this.state = 'list';
-    }
-    else if (this.state == 'edit') {
-      this.membersService.edit(this.item);
-    }
-    else if (this.state == 'remove') {
-      this.membersService.remove(this.item);
-    }
-    this.memberRefresh();
-    this.state = 'list';
-  }
+export class MembersPage extends BaseCrudPage<MemberItem> implements OnInit {
+  [x: string]: any;
   ngOnInit(): void {
-    this.memberRefresh();
+    this.dataRefresh();
   }
-  member: MemberItem[] = [];
-  item: MemberItem = {
-     fullname: '',
-      mobile: '',
-      address:''
-  }
-  membersService = inject(MembersService);
-  state: string = 'list';
-  memberRefresh() {
-    this.member = this.membersService.list();
-  }
-  add() {
-    this.state = 'add';
+  override setServise = inject(MembersService);
+  override addPrepair(): void {
     this.item = {
       fullname: '',
       mobile: '',
-      address:''
+      address: ''
     }
-  }
-  edit(member: MemberItem) {
-    this.item = { ...member };
-    this.state = 'edit';
-  }
-  remove(member: MemberItem) {
-    this.item = { ...member };
-    this.state = 'remove';
-  }
-  cancle() {
-    this.state = 'list';
   }
 }
 export interface MemberItem {
